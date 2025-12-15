@@ -14,7 +14,7 @@ header_row = next(reader)
 
 dates, highs, lows = [], [], []
 for row in reader:
-    current_date  = datetime.strptime(row[2], " %Y-%m-%d" )
+    current_date  = datetime.strptime(row[2], "%Y-%m-%d" )
     try: 
          high = int(row[3])
          low = int(row[4])
@@ -33,11 +33,11 @@ for row in reader:
 
 # Plot the high temperature
 
-plt.style.use('seaborn-v0-8')
+#plt.style.use('seaborn-v0-8')
 fig, ax = plt.subplots()
 ax.plot(dates, highs, color = 'red', alpha = 0.5)
 ax.plot(dates, lows, color = 'blue', alpha = 0.5)
-ax.fill_between(dates, highs,lows, facecolor = 'bleu', alpha = 0.1 )
+ax.fill_between(dates, highs,lows, facecolor = 'blue', alpha = 0.1 )
 
 
 # Format plot
